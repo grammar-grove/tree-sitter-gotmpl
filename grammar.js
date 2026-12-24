@@ -1,42 +1,42 @@
 /// <reference types="tree-sitter-cli/dsl" />
 
 const PREC = {
-    primary: 1,
-    else_if: 1,
-    else_with: 1,
-    else: 2,
-  },
-  unicodeLetter = /\p{L}/,
-  unicodeDigit = /[0-9]/,
-  letter = choice(unicodeLetter, "_"),
-  hexDigit = /[0-9a-fA-F]/,
-  octalDigit = /[0-7]/,
-  decimalDigit = /[0-9]/,
-  binaryDigit = /[01]/,
-  hexDigits = seq(hexDigit, repeat(seq(optional("_"), hexDigit))),
-  octalDigits = seq(octalDigit, repeat(seq(optional("_"), octalDigit))),
-  decimalDigits = seq(decimalDigit, repeat(seq(optional("_"), decimalDigit))),
-  binaryDigits = seq(binaryDigit, repeat(seq(optional("_"), binaryDigit))),
-  hexLiteral = seq("0", choice("x", "X"), optional("_"), hexDigits),
-  octalLiteral = seq("0", optional(choice("o", "O")), optional("_"), octalDigits),
-  decimalLiteral = choice("0", seq(/[1-9]/, optional(seq(optional("_"), decimalDigits)))),
-  binaryLiteral = seq("0", choice("b", "B"), optional("_"), binaryDigits),
-  intLiteral = seq(optional(choice("-", "+")), choice(binaryLiteral, decimalLiteral, octalLiteral, hexLiteral)),
-  decimalExponent = seq(choice("e", "E"), optional(choice("+", "-")), decimalDigits),
-  decimalFloatLiteral = choice(
-    seq(decimalDigits, ".", optional(decimalDigits), optional(decimalExponent)),
-    seq(decimalDigits, decimalExponent),
-    seq(".", decimalDigits, optional(decimalExponent)),
-  ),
-  hexExponent = seq(choice("p", "P"), optional(choice("+", "-")), decimalDigits),
-  hexMantissa = choice(
-    seq(optional("_"), hexDigits, ".", optional(hexDigits)),
-    seq(optional("_"), hexDigits),
-    seq(".", hexDigits),
-  ),
-  hexFloatLiteral = seq(optional(choice("-", "+")), "0", choice("x", "X"), hexMantissa, hexExponent),
-  floatLiteral = seq(optional(choice("-", "+")), choice(decimalFloatLiteral, hexFloatLiteral)),
-  imaginaryLiteral = seq(choice(seq(optional(choice("-", "+")), decimalDigits), intLiteral, floatLiteral), "i");
+  primary: 1,
+  else_if: 1,
+  else_with: 1,
+  else: 2,
+};
+const unicodeLetter = /\p{L}/;
+const unicodeDigit = /[0-9]/;
+const letter = choice(unicodeLetter, "_");
+const hexDigit = /[0-9a-fA-F]/;
+const octalDigit = /[0-7]/;
+const decimalDigit = /[0-9]/;
+const binaryDigit = /[01]/;
+const hexDigits = seq(hexDigit, repeat(seq(optional("_"), hexDigit)));
+const octalDigits = seq(octalDigit, repeat(seq(optional("_"), octalDigit)));
+const decimalDigits = seq(decimalDigit, repeat(seq(optional("_"), decimalDigit)));
+const binaryDigits = seq(binaryDigit, repeat(seq(optional("_"), binaryDigit)));
+const hexLiteral = seq("0", choice("x", "X"), optional("_"), hexDigits);
+const octalLiteral = seq("0", optional(choice("o", "O")), optional("_"), octalDigits);
+const decimalLiteral = choice("0", seq(/[1-9]/, optional(seq(optional("_"), decimalDigits))));
+const binaryLiteral = seq("0", choice("b", "B"), optional("_"), binaryDigits);
+const intLiteral = seq(optional(choice("-", "+")), choice(binaryLiteral, decimalLiteral, octalLiteral, hexLiteral));
+const decimalExponent = seq(choice("e", "E"), optional(choice("+", "-")), decimalDigits);
+const decimalFloatLiteral = choice(
+  seq(decimalDigits, ".", optional(decimalDigits), optional(decimalExponent)),
+  seq(decimalDigits, decimalExponent),
+  seq(".", decimalDigits, optional(decimalExponent)),
+);
+const hexExponent = seq(choice("p", "P"), optional(choice("+", "-")), decimalDigits);
+const hexMantissa = choice(
+  seq(optional("_"), hexDigits, ".", optional(hexDigits)),
+  seq(optional("_"), hexDigits),
+  seq(".", hexDigits),
+);
+const hexFloatLiteral = seq(optional(choice("-", "+")), "0", choice("x", "X"), hexMantissa, hexExponent);
+const floatLiteral = seq(optional(choice("-", "+")), choice(decimalFloatLiteral, hexFloatLiteral));
+const imaginaryLiteral = seq(choice(seq(optional(choice("-", "+")), decimalDigits), intLiteral, floatLiteral), "i");
 
 module.exports = grammar({
   name: "gotmpl",
