@@ -1,40 +1,29 @@
 {
-    "metadata": {
-        "version": "0.19.5",
-        "license": "MIT",
-        "description": "Golang template grammar for tree-sitter",
-        "authors": [
-            {
-                "name": "Nikita Galaiko"
-            }
-        ],
-        "links": {
-            "repository": "https://github.com/tree-sitter/tree-sitter-go-template"
-        }
-    },
-    "grammars": [
-        {
-            "name": "go-template",
-            "camelcase": "GoTemplate",
-            "scope": "source.gotexttmpl",
-            "path": ".",
-            "file-types": ["gotmpl", "gotexttmpl", "gohtmltmpl", "yaml"],
-            "content-regex": "{{.+}}"
-        },
-        {
-            "name": "go-template-helm",
-            "camelcase": "GoTemplateHelm",
-            "scope": "source.helm",
-            "path": "dialects/helm",
-            "file-types": ["helm"]
-        }
-    ],
-    "bindings": {
-        "c": true,
-        "go": true,
-        "node": true,
-        "python": true,
-        "rust": true,
-        "swift": true
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "gotmpl",
+      "camelcase": "Gotmpl",
+      "title": "Go templates",
+      "scope": "source.gotexttmpl",
+      "path": ".",
+      "file-types": ["gotmpl", "gotexttmpl", "gohtmltmpl"],
+      "highlights": "queries/highlights.scm",
+      "tags": "queries/tags.scm",
+      "content-regex": "[{][{].+[}][}]"
     }
+  ],
+  "metadata": {
+    "version": "0.20.0",
+    "license": "MIT",
+    "description": "Go template grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Nikita Galaiko"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-gotmpl"
+    }
+  }
 }

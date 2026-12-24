@@ -1253,11 +1253,11 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": false,
       "types": [
         {
-          "type": "escape_sequence",
+          "type": "string_content",
           "named": true
         }
       ]
@@ -1871,6 +1871,21 @@
     }
   },
   {
+    "type": "raw_string_literal",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "string_content",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "selector_expression",
     "named": true,
     "fields": {
@@ -1910,6 +1925,21 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "string_content",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "escape_sequence",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -2816,6 +2846,10 @@
     "named": false
   },
   {
+    "type": "`",
+    "named": false
+  },
+  {
     "type": "block",
     "named": false
   },
@@ -2882,10 +2916,6 @@
   {
     "type": "range",
     "named": false
-  },
-  {
-    "type": "raw_string_literal",
-    "named": true
   },
   {
     "type": "rune_literal",

@@ -1,74 +1,38 @@
-## Announcement
+# tree-sitter-gotmpl
 
-The original author stopped using helm (which he mostly wrote this package for) on a daily basis, so he didn't really keep up with the development of tree sitter, and nvim-tree-sitter.
-Some people have been found to keep the repo going, so if you have ideas for improvements feel free to open issues or pull requests.
+[![CI](https://github.com/grammar-grove/tree-sitter-gotmpl/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-gotmpl/actions/workflows/ci.yml)
 
-# tree-sitter-go-template
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Go templates, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-[![Build/test](https://github.com/ngalaiko/tree-sitter-go-template/actions/workflows/ci.yaml/badge.svg)](https://github.com/ngalaiko/tree-sitter-go-template/actions/workflows/ci.yaml)
+## Origin
 
-[Golang templates][] grammar for [tree-sitter][].
+Forked from [ngalaiko/tree-sitter-go-template](https://github.com/ngalaiko/tree-sitter-go-template) and detached from its fork network. Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-Also includes a [helm][] dialect. The concept of a dialect is that it uses the same parser, but can have different queries (e.g. for different injections).
-More dialects could be added in the future (e.g. for html templates).
+## Use
 
-## NeoVim integration using [nvim-treesitter][]
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
--   Setup filetype detection:
+## Develop
 
-    -   using [lua](https://neovim.io/doc/user/lua.html#vim.filetype):
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
 
-    ```lua
-    vim.filetype.add({
-      extension = {
-        gotmpl = 'gotmpl',
-      },
-      pattern = {
-        [".*/templates/.*%.tpl"] = "helm",
-        [".*/templates/.*%.ya?ml"] = "helm",
-        ["helmfile.*%.ya?ml"] = "helm",
-      },
-    })
-    ```
-
--   Install [nvim-treesitter][] as described here: [nvim-treesitter-install][]
--   Install the parser you want to use:
-
-```vim
-:TSInstall gotmpl
-:TSInstall helm
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
 ```
 
-### Highlighting for the templated language
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
-To get proper highlighting for the language that is templated (e.g. html) you need to add injections for
-that language to `.config/nvim/queries/gotmpl/injections.scm`:
+## License
 
-```scm
-((text) @injection.content
- (#set! injection.language "html")
- (#set! injection.combined))
-```
-
-Replace html with the tree-sitter name of your required language and make sure to install it with `:TSInstall`.
-
-More advanced use cases would require adding more dialects (as done for helm).
-
-> [!NOTE]
->
-> If you are using helm, you should also install the yaml parser (:TSInstall yaml) to get [language injection][] for yaml.
->
-> In case you are using [AstroNvim][] you can just install the [astrocommunity][] helm pack or when using [LazyVim][] its [LazyVimHelm] plugin.
-
-[tree-sitter]: https://github.com/tree-sitter/tree-sitter
-[Golang templates]: https://golang.org/pkg/text/template/
-[nvim-treesitter instructions]: https://github.com/nvim-treesitter/nvim-treesitter#adding-parsers
-[nvim-treesitter-install]: https://github.com/nvim-treesitter/nvim-treesitter?tab=readme-ov-file#installation
-[nvim-treesitter]: https://github.com/nvim-treesitter/nvim-treesitter
-[helm]: https://helm.sh
-[vim-helm]: https://github.com/towolf/vim-helm
-[language injection]: https://tree-sitter.github.io/tree-sitter/syntax-highlighting#language-injection
-[AstroNvim]: https://github.com/AstroNvim/AstroNvim
-[astrocommunity]: https://github.com/AstroNvim/astrocommunity
-[LazyVim]: https://www.lazyvim.org/
-[LazyVimHelm]: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/lang/helm.lua
+[MIT](LICENSE), with the upstream authors' copyright retained.
+The number and identifier rules in `grammar.js` come from
+[tree-sitter-go](https://github.com/tree-sitter/tree-sitter-go), also MIT.

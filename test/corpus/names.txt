@@ -1,0 +1,46 @@
+================================================================================
+Names and string content
+================================================================================
+
+{{ define "a \"b\"" }}{{ end }}
+{{ template "/* not a comment */" }}
+{{ template `  ` }}
+{{ template "" }}
+
+--------------------------------------------------------------------------------
+
+(template
+  (text)
+  (define_action
+    (interpreted_string_literal
+      (string_content
+        (escape_sequence)
+        (escape_sequence))))
+  (text)
+  (template_action
+    (interpreted_string_literal
+      (string_content)))
+  (text)
+  (template_action
+    (raw_string_literal
+      (string_content)))
+  (text)
+  (template_action
+    (interpreted_string_literal))
+  (text))
+
+================================================================================
+Comments containing stars and slashes
+================================================================================
+
+{{/* a * b / c ** d /* e **/}}
+{{- /***/ -}}
+
+--------------------------------------------------------------------------------
+
+(template
+  (text)
+  (comment)
+  (text)
+  (comment)
+  (text))
