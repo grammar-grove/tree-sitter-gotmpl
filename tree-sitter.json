@@ -14,7 +14,7 @@
     }
   ],
   "metadata": {
-    "version": "0.20.0",
+    "version": "0.1.0",
     "license": "MIT",
     "description": "Go template grammar for tree-sitter",
     "authors": [
