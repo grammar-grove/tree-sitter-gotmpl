@@ -651,3 +651,18 @@ with-else with text and template in with-else
         (identifier))
       (field_identifier))
     (text)))
+
+================================================================================
+Range assigning to two existing variables
+================================================================================
+{{range $i, $v = .}}{{end}}
+--------------------------------------------------------------------------------
+
+(template
+  (range_action
+    (range_variable_definition
+      (variable
+        (identifier))
+      (variable
+        (identifier))
+      (dot))))

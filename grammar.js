@@ -146,7 +146,13 @@ module.exports = grammar({
       ),
 
     range_variable_definition: ($) =>
-      seq(field("index", $.variable), ",", field("element", $.variable), token(":="), field("range", $._pipeline)),
+      seq(
+        field("index", $.variable),
+        ",",
+        field("element", $.variable),
+        choice(token(":="), "="),
+        field("range", $._pipeline),
+      ),
 
     range_action: ($) =>
       seq(

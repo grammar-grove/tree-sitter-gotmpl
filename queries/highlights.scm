@@ -20,11 +20,12 @@
 
 "|" @operator
 ":=" @operator
+"=" @operator
 
 ; Builtin functions
 
 ((identifier) @function.builtin
- (#match? @function.builtin "^(and|call|html|index|slice|js|len|not|or|print|printf|println|urlquery|eq|ne|lt|ge|gt|ge)$"))
+ (#match? @function.builtin "^(and|call|html|index|slice|js|len|not|or|print|printf|println|urlquery|eq|ne|lt|le|gt|ge)$"))
 
 ; Delimiters
 
@@ -48,6 +49,8 @@
 "template" @keyword
 "define" @keyword
 "block" @keyword
+"break" @keyword
+"continue" @keyword
 
 ; Literals
 
