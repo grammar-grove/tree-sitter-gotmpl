@@ -666,3 +666,42 @@ Range assigning to two existing variables
       (variable
         (identifier))
       (dot))))
+
+=============================================
+reject trim marker without whitespace after condition
+:error
+=============================================
+{{if .-}}x{{end}}
+---
+
+
+
+=============================================
+reject trim marker without whitespace after else
+:error
+=============================================
+{{if .}}x{{else-}}y{{end}}
+---
+
+
+
+=============================================
+reject trim marker without whitespace after end
+:error
+=============================================
+{{if .}}x{{end-}}
+---
+
+
+
+=============================================
+allow right trim markers after whitespace
+=============================================
+{{if .   -}}x{{else  -}}y{{end	-}}
+---
+
+(template
+  (if_action
+    (dot)
+    (text)
+    (text)))

@@ -350,6 +350,6 @@ module.exports = (name) =>
       comment: (_) => token.immediate(seq("/*", repeat(choice(/[^*]/, /\*+[^*\/]/)), /\*+\//)),
 
       _left_delimiter: (_) => choice(token("{{"), alias(token(seq("{{-", /\s/)), "{{-")),
-      _right_delimiter: (_) => choice(token("}}"), token("-}}")),
+      _right_delimiter: (_) => choice(token("}}"), token.immediate(/[ \t\r\n]+-}}/)),
     },
   });
