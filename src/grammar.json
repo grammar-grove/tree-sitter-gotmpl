@@ -3856,10 +3856,10 @@
           }
         },
         {
-          "type": "TOKEN",
+          "type": "IMMEDIATE_TOKEN",
           "content": {
-            "type": "STRING",
-            "value": "-}}"
+            "type": "PATTERN",
+            "value": "[ \\t\\r\\n]+-}}"
           }
         }
       ]
