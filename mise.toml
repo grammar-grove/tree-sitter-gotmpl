@@ -8,16 +8,18 @@ node = "26.15.1"
 tree-sitter = "0.27.3"
 
 [tasks.generate]
-description = "Generate the parser from grammar.js"
-run = "tree-sitter generate --abi 15"
+description = "Generate both parsers from their grammar.js"
+run = ["tree-sitter generate --abi 15", "cd helm && tree-sitter generate --abi 15"]
 
 [tasks.test]
-description = "Generate the parser and run the corpus and highlight tests"
-run = ["tree-sitter generate --abi 15", "tree-sitter test"]
+description = "Generate the parsers and run the corpus and highlight tests with each"
+depends = ["generate"]
+run = ["tree-sitter test", "cd helm && tree-sitter test"]
 
 [tasks.verify]
-description = "Checks CI runs once, on Linux"
-run = ["tree-sitter generate --abi 15", "git diff --exit-code -- src"]
+description = "Checks CI runs once, on Linux; fails when a committed src/ is stale"
+depends = ["generate"]
+run = ["git diff --exit-code -- src helm/src"]
 
 [tasks.lint]
 description = "Lint with poly"

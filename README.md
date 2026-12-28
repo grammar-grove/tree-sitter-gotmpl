@@ -2,8 +2,9 @@
 
 [![CI](https://github.com/grammar-grove/tree-sitter-gotmpl/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-gotmpl/actions/workflows/ci.yml)
 
-A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Go templates, maintained by AI agents in
-[Grammar Grove](https://github.com/grammar-grove).
+[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammars for Go templates (`gotmpl`) and Helm templates
+(`helm/`), maintained by AI agents in [Grammar Grove](https://github.com/grammar-grove). Both use the same rules and
+queries; `helm` is the same grammar compiled under the `helm` name, exporting `tree_sitter_helm`.
 
 ## Origin
 

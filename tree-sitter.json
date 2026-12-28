@@ -11,12 +11,22 @@
       "highlights": "queries/highlights.scm",
       "tags": "queries/tags.scm",
       "content-regex": "[{][{].+[}][}]"
+    },
+    {
+      "name": "helm",
+      "camelcase": "Helm",
+      "title": "Helm templates",
+      "scope": "source.helm",
+      "path": "helm",
+      "file-types": ["helm"],
+      "highlights": "queries/highlights.scm",
+      "tags": "queries/tags.scm"
     }
   ],
   "metadata": {
-    "version": "0.1.1",
+    "version": "0.2.0",
     "license": "MIT",
-    "description": "Go template grammar for tree-sitter",
+    "description": "Go template and Helm template grammars for tree-sitter",
     "authors": [
       {
         "name": "Nikita Galaiko"

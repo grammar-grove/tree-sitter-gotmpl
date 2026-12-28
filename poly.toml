@@ -1,5 +1,5 @@
 [discovery]
-exclude = ["src/**", "test/**", "mise.lock"]
+exclude = ["**/src/**", "test/**", "helm/test", "mise.lock"]
 
 [hooks]
 stages = ["pre-commit"]
@@ -14,6 +14,23 @@ commit = { stages = ["commit-msg"] }
 # JavaScript regexes, and TODOs are inherited. ~keep
 [per_file_ignores]
 "**/grammar.js" = [
+  "require-unicode-regexp",
+  "no-unused-vars",
+  "no-inline-comments",
+  "no-useless-escape",
+  "no-warning-comments",
+  "no-useless-spread",
+  "unicorn/escape-case",
+  "no-control-regex",
+  "unicorn/no-hex-escape",
+  "unicorn/no-useless-spread",
+  "eqeqeq",
+  "no-shadow",
+  "no-dupe-keys",
+  "file-too-long",
+]
+"common/define-grammar.js" = [
+  "function-too-long",
   "require-unicode-regexp",
   "no-unused-vars",
   "no-inline-comments",
